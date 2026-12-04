@@ -1,0 +1,67 @@
+name: XmasTime
+options:
+  bundleIdPrefix: pl.winter.time
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  # Xcode compares this with its own version and offers "Update to recommended settings" when it is older.
+  xcodeVersion: "27.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    ARCHS: arm64
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    # Xcode 27's recommended project settings.
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    CLANG_CXX_LANGUAGE_STANDARD: gnu++20
+    GCC_C_LANGUAGE_STANDARD: gnu17
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  XmasTime:
+    type: application
+    platform: macOS
+    sources:
+      - path: XmasTime
+        excludes: [Resources/Info.plist]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: XmasTime/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: pl.winter.time.XmasTime
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        REGISTER_APP_GROUPS: YES
+        # The compiler lists the localized strings it finds, so Xcode sees every catalog key in use.
+        SWIFT_EMIT_LOC_STRINGS: YES
+  XmasTimeTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: XmasTimeTests
+        excludes: [".swiftlint.yml"]
+    dependencies:
+      - target: XmasTime
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
+        STRING_CATALOG_GENERATE_SYMBOLS: NO
+schemes:
+  XmasTime:
+    build:
+      targets:
+        XmasTime: all
+        XmasTimeTests: [test]
+    test:
+      targets: [XmasTimeTests]
+      language: en

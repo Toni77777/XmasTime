@@ -1,0 +1,57 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  dmg:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Show the toolchain
+        run: xcodebuild -version && sw_vers
+      - name: Install XcodeGen
+        run: which xcodegen || brew install xcodegen; xcodegen --version
+      - name: Install the Metal toolchain
+        run: |
+          xcodebuild -showComponent MetalToolchain | grep -q "Status: installed" || xcodebuild -downloadComponent MetalToolchain
+      - name: Build and check the disk image
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            scripts/make-dmg.sh --tag "$GITHUB_REF_NAME"
+          else
+            scripts/make-dmg.sh
+          fi
+      - name: Keep the disk image
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: XmasTime-dmg
+          path: dist/
+          if-no-files-found: error
+      - name: Attach it to a draft release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          which gh || brew install gh
+          version="${GITHUB_REF_NAME#v}"
+          image="dist/XmasTime-$version.dmg"
+          checksum="dist/XmasTime-$version.dmg.sha256"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$image" "$checksum" --clobber
+          else
+            readme="https://github.com/Toni77777/XmasTime#install"
+            notes="$(printf '%s\n\n%s\n' \
+              "X-mas Time $version for macOS 26 or later on a Mac with Apple silicon." \
+              "Download XmasTime-$version.dmg, open it and drag X-mas Time to Applications. The app is not notarized, so macOS blocks its first launch: the Install section of the README ($readme) shows how to open it. XmasTime-$version.dmg.sha256 holds the image's SHA-256 checksum.")"
+            gh release create "$GITHUB_REF_NAME" "$image" "$checksum" --draft --verify-tag --title "X-mas Time $version" --notes "$notes"
+          fi

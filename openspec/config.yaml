@@ -1,0 +1,28 @@
+schema: spec-driven
+
+context: |
+  X-mas Time is a free, open-source (MIT) macOS app. It draws snow and a winter scene on the desktop.
+  It runs on macOS 26 or later, on Apple silicon only. It is written in Swift 6 with no third-party code.
+  Metal draws everything on the desktop. SwiftUI is used only for the settings window.
+  The app makes no network connections, collects no data and asks for no system permission.
+  It runs in the App Sandbox and is signed only locally (ad-hoc). It is not notarized.
+  Everything in the repository is in English. The only exception is the translations in the string catalog.
+  No PNG or JPEG goes into the repository.
+  The look of the scene is not tested automatically. The author checks it by eye.
+
+  Write every artifact in simple English, at CEFR level A2:
+  - Use short sentences: one idea per sentence, about 15 words or fewer.
+  - Use common, everyday words. Explain a technical word the first time, if it is not a usual macOS word.
+  - Use the present simple tense and the active voice when you can.
+  - Use the same word for the same thing every time.
+  - Write the names of menus, buttons and settings in bold, exactly as the app shows them in English.
+
+rules:
+  proposal:
+    - Say what the user sees or does differently.
+  specs:
+    - Write each requirement with MUST or MUST NOT, for example "The app MUST ...".
+    - Describe what the user can see or do, not how the code works.
+    - Give each requirement at least one scenario with WHEN and THEN.
+  tasks:
+    - Every task ends with the tests, swiftformat --lint . and swiftlint --strict.

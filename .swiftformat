@@ -1,0 +1,31 @@
+# Matched to the style the code already has: compact one-line bodies, no spaces in ranges,
+# closing parentheses on the last argument's line. Line length is SwiftLint's job.
+--swift-version 6.0
+--min-version 0.64.5
+--exclude build,.build,.claude,.superpowers,docs
+
+--indent 4
+--ranges no-space
+--import-grouping testable-last,alpha
+--pattern-let inline
+--trailing-commas never
+--closing-paren same-line
+--self remove
+--semicolons inline-only
+
+# Every enum case on its own line, also in a one-line enum, so each case reads and diffs on its own.
+--enable wrapEnumCases
+--wrap-enum-cases always
+--wrap-single-line-enum-cases true
+
+# One-line bodies and statements stay on one line.
+--disable wrapIfStatementBodies,wrapLoopBodies,wrapFunctionBodies,wrapPropertyBodies,wrapMultilineStatementBraces
+# The tests are written densely: no blank line between them, comments aligned in columns.
+--disable blankLinesBetweenScopes,consecutiveSpaces
+# These would rewrite expressions, numbers, test names or test assertions rather than layout.
+--disable conditionalAssignment,numberFormatting,hoistTry,noForceUnwrapInTests,swiftTestingTestCaseNames
+# Unused closure and function arguments keep their names; doc comments keep their slashes.
+--disable unusedArguments,docComments
+# Loops are written with forEach. The per-frame loops in Snow, Scene and Render stay for-in loops, since a
+# closure there runs for every flake or vertex, and so do loops that break, continue or await.
+--disable preferForLoop

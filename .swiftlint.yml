@@ -1,0 +1,33 @@
+included:
+  - XmasTime
+  - XmasTimeTests
+opt_in_rules:
+  - closure_spacing
+  - contains_over_filter_count
+  - contains_over_first_not_nil
+  - explicit_init
+  - first_where
+  - redundant_nil_coalescing
+  - toggle_bool
+  - unowned_variable_capture
+  - yoda_condition
+# Graphics code lives on x, y, t, u and i.
+identifier_name:
+  min_length: 1
+  max_length: 40
+# SwiftFormat sets no width; this is the limit for app code. Tests have their own in XmasTimeTests/.swiftlint.yml.
+line_length:
+  warning: 140
+  ignores_urls: true
+# The pure builders take the layout, the drift, the time, the wind and the lights as plain values.
+function_parameter_count:
+  warning: 8
+  error: 9
+# Named tuples carry the figures' tables of literals and the three points of a curve.
+large_tuple:
+  warning: 5
+  error: 6
+# The render pass and the figure builders read from top to bottom in drawing order.
+function_body_length:
+  warning: 65
+  error: 100

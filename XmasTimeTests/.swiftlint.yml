@@ -1,0 +1,6 @@
+# Tests state a whole case per line and keep one suite per unit.
+line_length:
+  warning: 240
+type_body_length:
+  warning: 400
+  error: 600
