@@ -6,6 +6,12 @@
 
 <h3 align="center">🎄 Merry Christmas and a Happy New Year! ❄️</h3>
 
+<p align="center">
+  <a href="https://github.com/Toni77777/XmasTime/releases/latest"><b>⬇️ Download the latest version</b></a>
+  &nbsp;·&nbsp;
+  <a href="#install"><b>📖 How to install</b></a>
+</p>
+
 X-mas Time turns your Mac's desktop into a winter scene. Snow falls, a garland of lights hangs under the menu bar, and a snowdrift grows along the bottom of the screen. A tree and a snowman stand in the corner, next to a sign that counts the days to Christmas or New Year. X-mas Time is free and open source under the MIT License, for macOS 26 or later on Apple silicon.
 
 ## Features
@@ -26,9 +32,21 @@ X-mas Time works entirely on your Mac.
 - **No permissions.** It asks for no Screen Recording, Accessibility, location or any other access.
 - **Everything is local.** The snow and the scene are drawn and the melodies are synthesized on your Mac, and the date comes from your Mac's clock. Your settings stay in `~/Library/Containers/pl.winter.time.XmasTime`; move that folder to the Trash along with the app to remove every trace of it.
 
+---
+
 ## Install
 
-You need macOS 26 or later on a Mac with Apple silicon (M1 or later).
+> [!NOTE]
+> You need macOS 26 or later on a Mac with Apple silicon (M1 or later).
+
+> [!TIP]
+> **The quick way.** Download the `.dmg` and open it. Then run this line in Terminal. It copies the app to **Applications**, removes the quarantine flag and opens the app:
+>
+> ```sh
+> ditto "/Volumes/X-mas Time/X-mas Time.app" "/Applications/X-mas Time.app" && xattr -dr com.apple.quarantine "/Applications/X-mas Time.app" && open "/Applications/X-mas Time.app"
+> ```
+>
+> The steps below do the same, one at a time.
 
 ### 1. Download
 
@@ -51,7 +69,8 @@ hdiutil detach "/Volumes/X-mas Time"
 
 ### 3. Open the app the first time
 
-The app is ad-hoc signed: it has no Apple Developer ID and is not notarized. So macOS Gatekeeper cannot check it and blocks the first launch. Open it in one of two ways.
+> [!IMPORTANT]
+> **macOS blocks the first launch.** The app is ad-hoc signed: it has no Apple Developer ID and is not notarized. So macOS Gatekeeper cannot check it. Open it in one of the two ways below.
 
 **With System Settings**
 
@@ -79,6 +98,8 @@ Snow starts to fall on the desktop, and a garland of lights hangs under the menu
 ### Check the download (optional)
 
 Put `XmasTime-<version>.dmg.sha256` from the same release next to the image and run `shasum -a 256 -c XmasTime-<version>.dmg.sha256`. It prints `OK` when the image is intact.
+
+---
 
 ## Using X-mas Time
 
