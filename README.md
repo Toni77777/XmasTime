@@ -1,7 +1,7 @@
 # X-mas Time
 
 <p align="center">
-  <img src="screenshots/desktop.jpg" width="100%" alt="X-mas Time on a Mac desktop: snow falls, a garland of lights hangs under the menu bar, and a tree, a snowman and a sign that counts 21 days until Christmas stand on a snowdrift">
+  <img src="screenshots/demo.gif" width="100%" alt="X-mas Time on a Mac desktop: snow falls, Santa's sleigh flies across the sky, a garland of lights blinks under the menu bar, and a tree, a snowman and a sign that counts 21 days until Christmas stand on a snowdrift">
 </p>
 
 <h3 align="center">🎄 Merry Christmas and a Happy New Year! ❄️</h3>
@@ -15,6 +15,10 @@
 X-mas Time turns your Mac's desktop into a winter scene. Snow falls, a garland of lights hangs under the menu bar, and a snowdrift grows along the bottom of the screen. A tree and a snowman stand in the corner, next to a sign that counts the days to Christmas or New Year. X-mas Time is free and open source under the MIT License, for macOS 26 or later on Apple silicon.
 
 ## Features
+
+<p align="center">
+  <img src="screenshots/desktop.jpg" width="100%" alt="X-mas Time on a Mac desktop: snow falls, a garland of lights hangs under the menu bar, and a tree, a snowman and a sign that counts 21 days until Christmas stand on a snowdrift">
+</p>
 
 - Snow with depth and gusts of wind, from **Light** to **Blizzard**. The flakes move out of the pointer's way.
 - A snowdrift that grows where the snow lands, and a garland of blinking lights under the menu bar.

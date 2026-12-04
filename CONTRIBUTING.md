@@ -4,7 +4,7 @@ Thank you for helping. A few ground rules keep the app small and safe:
 
 - Everything in the repository is in English, except the translations in the string catalog.
 - The app uses no network, asks for no permissions and has no third-party dependencies. Please do not add any.
-- The only picture in the repository is the README's screenshot, `screenshots/desktop.jpg`. Other pictures belong in a pull request's description.
+- The only pictures in the repository are the ones README shows: `screenshots/demo.gif` and `screenshots/desktop.jpg`. Other pictures belong in a pull request's description.
 - Open an issue before a large change, so we can agree on it before you spend the time.
 - What the app does is written down in `openspec/specs/`. A change to what the app does changes the spec too.
 
@@ -164,5 +164,5 @@ For the maintainer.
    ```
 5. The workflow attaches the image and its checksum to a draft release. Download the image from the draft, install it as [README](README.md#install) says, check the app, edit the notes and publish.
 6. The local equivalent of the workflow is `scripts/make-dmg.sh --tag v<version>`. It writes `dist/XmasTime-<version>.dmg` and its `.sha256`, then runs `scripts/check-dmg.sh` on them.
-7. If the scene looks different, replace `screenshots/desktop.jpg` with a new full-screen screenshot: a JPEG, 2400 pixels wide.
+7. If the scene looks different, replace README's pictures. `screenshots/desktop.jpg` is a full-screen screenshot: a JPEG, 2400 pixels wide. `screenshots/demo.gif` is a short screen recording: a looping GIF, 960 pixels wide, 12 frames a second, under 8 MB.
 8. If the repository moves to another owner or name, update `AboutInfo.sourceURL`, `theAboutPaneNamesTheVersionAndTheSource` in `SettingsWindowTests`, README's clone line, and the README link in the release notes that `.github/workflows/release.yml` writes.
