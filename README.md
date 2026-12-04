@@ -28,22 +28,57 @@ X-mas Time works entirely on your Mac.
 
 ## Install
 
-Grab the latest `.dmg` from the [Releases](../../releases/latest) page, open it and drag **X-mas Time** onto **Applications**. You need macOS 26 or later on a Mac with Apple silicon (M1 or later).
+You need macOS 26 or later on a Mac with Apple silicon (M1 or later).
 
-> **Note:** The app is ad-hoc signed (no Apple Developer account), so macOS Gatekeeper blocks it on first launch. To open it:
->
-> 1. Open **X-mas Time** and click **Done** in the dialog.
-> 2. Open **System Settings** → **Privacy & Security**, scroll down to **Security** and click **Open Anyway** next to X-mas Time.
->
-> Or via Terminal:
->
-> ```sh
-> xattr -dr com.apple.quarantine "/Applications/X-mas Time.app"
-> ```
->
-> Since macOS 15, right-click → **Open** no longer gets past Gatekeeper. Each new version is blocked once more, and you can always [build the app yourself](#build-from-source).
+### 1. Download
 
-To check the download, put `XmasTime-<version>.dmg.sha256` from the same release next to the image and run `shasum -a 256 -c XmasTime-<version>.dmg.sha256`. It prints `OK` when the image is intact.
+Open the [Releases](../../releases/latest) page and download `XmasTime-<version>.dmg`.
+
+### 2. Copy the app to Applications
+
+1. Double-click `XmasTime-<version>.dmg` in **Downloads**. A window opens with **X-mas Time** and **Applications**.
+2. Drag **X-mas Time** onto **Applications**.
+3. Eject the disk image: click ⏏ next to **X-mas Time** in the Finder sidebar.
+
+Always open the app from **Applications**, not from the disk image.
+
+Or do the same in Terminal while the disk image is open:
+
+```sh
+ditto "/Volumes/X-mas Time/X-mas Time.app" "/Applications/X-mas Time.app"
+hdiutil detach "/Volumes/X-mas Time"
+```
+
+### 3. Open the app the first time
+
+The app is ad-hoc signed: it has no Apple Developer ID and is not notarized. So macOS Gatekeeper cannot check it and blocks the first launch. Open it in one of two ways.
+
+**With System Settings**
+
+1. Open **X-mas Time** from **Applications**. macOS says it could not verify the app. Click **Done**.
+2. Open **System Settings** → **Privacy & Security**, scroll down to **Security** and click **Open Anyway** next to X-mas Time.
+3. If macOS asks again, click **Open Anyway** and confirm with your password or Touch ID.
+
+**With Terminal**
+
+macOS marks every downloaded file with a quarantine flag. This command removes the flag from the app, and the second one opens it. Neither needs `sudo`.
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/X-mas Time.app"
+open "/Applications/X-mas Time.app"
+```
+
+If `xattr` says `No such file`, the app is not in **Applications** yet. Do step 2 first.
+
+After the first launch, the app opens normally. Each new version is blocked once more, and the same steps open it. Since macOS 15, right-click → **Open** no longer gets past Gatekeeper. You can also [build the app yourself](#build-from-source).
+
+### 4. Check that it runs
+
+Snow starts to fall on the desktop, and a garland of lights hangs under the menu bar. A snowflake with the days left appears in the menu bar. Press **⌃⌥⌘S** to switch the snow on or off.
+
+### Check the download (optional)
+
+Put `XmasTime-<version>.dmg.sha256` from the same release next to the image and run `shasum -a 256 -c XmasTime-<version>.dmg.sha256`. It prints `OK` when the image is intact.
 
 ## Using X-mas Time
 
