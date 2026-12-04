@@ -7,7 +7,7 @@ context: |
   The app makes no network connections, collects no data and asks for no system permission.
   It runs in the App Sandbox and is signed only locally (ad-hoc). It is not notarized.
   Everything in the repository is in English. The only exception is the translations in the string catalog.
-  No PNG or JPEG goes into the repository.
+  The only picture in the repository is the README's screenshot, screenshots/desktop.jpg.
   The look of the scene is not tested automatically. The author checks it by eye.
 
   Write every artifact in simple English, at CEFR level A2:
